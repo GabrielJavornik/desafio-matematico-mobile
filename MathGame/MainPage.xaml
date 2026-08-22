@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathGame.MainPage"
+             Title="Desafio Matemático"
+             BackgroundColor="#F4F7FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,28,20,36"
+                             Spacing="18"
+                             MaximumWidthRequest="620"
+                             HorizontalOptions="Center">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="DESAFIO MATEMÁTICO"
+                       TextColor="#5B5BD6"
+                       FontAttributes="Bold"
+                       FontSize="13"
+                       CharacterSpacing="1.5"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="Treine sua mente"
+                       TextColor="#172033"
+                       FontAttributes="Bold"
+                       FontSize="32"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="Escolha como jogar e resolva 10 questões."
+                       TextColor="#64748B"
+                       FontSize="15"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Border Stroke="#E3E8F2"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="20"
+                    StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Configurar partida"
+                           TextColor="#172033"
+                           FontAttributes="Bold"
+                           FontSize="20" />
+
+                    <Label Text="Operações"
+                           TextColor="#475569"
+                           FontAttributes="Bold"
+                           FontSize="14" />
+
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="10"
+                          RowSpacing="10">
+                        <Border Grid.Row="0" Grid.Column="0"
+                                Stroke="#DCE3EF"
+                                BackgroundColor="#F8FAFC"
+                                Padding="10,6"
+                                StrokeShape="RoundRectangle 14">
+                            <HorizontalStackLayout Spacing="6">
+                                <CheckBox x:Name="AdditionCheckBox"
+                                          IsChecked="True"
+                                          Color="#5B5BD6" />
+                                <Label Text="＋ Adição"
+                                       TextColor="#273449"
+                                       VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="0" Grid.Column="1"
+                                Stroke="#DCE3EF"
+                                BackgroundColor="#F8FAFC"
+                                Padding="10,6"
+                                StrokeShape="RoundRectangle 14">
+                            <HorizontalStackLayout Spacing="6">
+                                <CheckBox x:Name="SubtractionCheckBox"
+                                          IsChecked="True"
+                                          Color="#5B5BD6" />
+                                <Label Text="− Subtração"
+                                       TextColor="#273449"
+                                       VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="0"
+                                Stroke="#DCE3EF"
+                                BackgroundColor="#F8FAFC"
+                                Padding="10,6"
+                                StrokeShape="RoundRectangle 14">
+                            <HorizontalStackLayout Spacing="6">
+                                <CheckBox x:Name="MultiplicationCheckBox"
+                                          IsChecked="True"
+                                          Color="#5B5BD6" />
+                                <Label Text="× Multiplicação"
+                                       TextColor="#273449"
+                                       VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1"
+                                Stroke="#DCE3EF"
+                                BackgroundColor="#F8FAFC"
+                                Padding="10,6"
+                                StrokeShape="RoundRectangle 14">
+                            <HorizontalStackLayout Spacing="6">
+                                <CheckBox x:Name="DivisionCheckBox"
+                                          IsChecked="True"
+                                          Color="#5B5BD6" />
+                                <Label Text="÷ Divisão"
+                                       TextColor="#273449"
+                                       VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <Label Text="Dificuldade"
+                           TextColor="#475569"
+                           FontAttributes="Bold"
+                           FontSize="14" />
+                    <Picker x:Name="DifficultyPicker"
+                            Title="Selecione a dificuldade"
+                            SelectedIndex="0"
+                            TextColor="#172033"
+                            BackgroundColor="#F8FAFC">
+                        <Picker.Items>
+                            <x:String>Fácil · números de 1 a 10</x:String>
+                            <x:String>Médio · números de 1 a 50</x:String>
+                            <x:String>Difícil · números de 1 a 100</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button x:Name="StartButton"
+                            Text="Iniciar partida"
+                            Clicked="StartButton_Clicked"
+                            HeightRequest="52"
+                            CornerRadius="16"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            BackgroundColor="#5B5BD6"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="GamePanel"
+                    IsVisible="False"
+                    Stroke="#E3E8F2"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="20"
+                    StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="18">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="5">
+                            <Label x:Name="QuestionProgressLabel"
+                                   Text="Questão 1 de 10"
+                                   TextColor="#64748B"
+                                   FontSize="13" />
+                            <ProgressBar x:Name="QuestionProgressBar"
+                                         Progress="0.1"
+                                         ProgressColor="#5B5BD6"
+                                         BackgroundColor="#E8EAFB"
+                                         HeightRequest="7" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1"
+                                Margin="14,0,0,0"
+                                StrokeThickness="0"
+                                BackgroundColor="#EEF2FF"
+                                Padding="12,7"
+                                StrokeShape="RoundRectangle 14">
+                            <Label x:Name="ScoreLabel"
+                                   Text="0 pts"
+                                   TextColor="#4F46C8"
+                                   FontAttributes="Bold"
+                                   FontSize="15" />
+                        </Border>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <Label x:Name="TimerLabel"
+                               Text="30s"
+                               TextColor="#16A34A"
+                               FontAttributes="Bold"
+                               FontSize="17"
+                               VerticalTextAlignment="Center" />
+                        <ProgressBar x:Name="TimerProgressBar"
+                                     Grid.Column="1"
+                                     Progress="1"
+                                     ProgressColor="#22C55E"
+                                     BackgroundColor="#E7F6EC"
+                                     HeightRequest="9"
+                                     VerticalOptions="Center" />
+                    </Grid>
+
+                    <Border StrokeThickness="0"
+                            BackgroundColor="#F6F7FF"
+                            Padding="18,24"
+                            StrokeShape="RoundRectangle 20">
+                        <HorizontalStackLayout HorizontalOptions="Center"
+                                               Spacing="12">
+                            <Label x:Name="FirstNumberLabel"
+                                   Text="5"
+                                   TextColor="#172033"
+                                   FontAttributes="Bold"
+                                   FontSize="42" />
+                            <Label x:Name="OperationLabel"
+                                   Text="×"
+                                   TextColor="#5B5BD6"
+                                   FontAttributes="Bold"
+                                   FontSize="42" />
+                            <Label x:Name="SecondNumberLabel"
+                                   Text="5"
+                                   TextColor="#172033"
+                                   FontAttributes="Bold"
+                                   FontSize="42" />
+                            <Label Text="="
+                                   TextColor="#94A3B8"
+                                   FontAttributes="Bold"
+                                   FontSize="42" />
+                            <Label Text="?"
+                                   TextColor="#5B5BD6"
+                                   FontAttributes="Bold"
+                                   FontSize="42" />
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Entry x:Name="AnswerEntry"
+                           Placeholder="Digite somente números"
+                           Keyboard="Numeric"
+                           MaxLength="6"
+                           FontSize="19"
+                           TextColor="#172033"
+                           BackgroundColor="#F8FAFC"
+                           ReturnType="Done"
+                           Completed="AnswerEntry_Completed"
+                           TextChanged="AnswerEntry_TextChanged" />
+
+                    <Button x:Name="CheckAnswerButton"
+                            Text="Conferir resposta"
+                            Clicked="CheckAnswerButton_Clicked"
+                            HeightRequest="52"
+                            CornerRadius="16"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            BackgroundColor="#172033"
+                            TextColor="White" />
+
+                    <Label x:Name="FeedbackLabel"
+                           Text=""
+                           FontAttributes="Bold"
+                           FontSize="15"
+                           HorizontalTextAlignment="Center"
+                           MinimumHeightRequest="24" />
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+                        <Border Stroke="#DCFCE7"
+                                BackgroundColor="#F0FDF4"
+                                Padding="12,10"
+                                StrokeShape="RoundRectangle 14">
+                            <Label x:Name="CorrectLabel"
+                                   Text="✓ Acertos: 0"
+                                   TextColor="#15803D"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" />
+                        </Border>
+                        <Border Grid.Column="1"
+                                Stroke="#FEE2E2"
+                                BackgroundColor="#FEF2F2"
+                                Padding="12,10"
+                                StrokeShape="RoundRectangle 14">
+                            <Label x:Name="WrongLabel"
+                                   Text="✕ Erros: 0"
+                                   TextColor="#B91C1C"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" />
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="ResultsPanel"
+                    IsVisible="False"
+                    Stroke="#DDE3F0"
+                    StrokeThickness="1"
+                    BackgroundColor="#172033"
+                    Padding="22"
+                    StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="PARTIDA CONCLUÍDA"
+                           TextColor="#A5B4FC"
+                           FontAttributes="Bold"
+                           FontSize="12"
+                           CharacterSpacing="1.4"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="PerformanceLabel"
+                           Text="Ótimo desempenho!"
+                           TextColor="White"
+                           FontAttributes="Bold"
+                           FontSize="25"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="FinalScoreLabel"
+                           Text="0 pontos"
+                           TextColor="#C7D2FE"
+                           FontAttributes="Bold"
+                           FontSize="20"
+                           HorizontalTextAlignment="Center" />
+
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="8">
+                        <VerticalStackLayout>
+                            <Label x:Name="FinalAccuracyLabel"
+                                   Text="0%"
+                                   TextColor="White"
+                                   FontAttributes="Bold"
+                                   FontSize="19"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="Precisão"
+                                   TextColor="#94A3B8"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label x:Name="FinalCorrectLabel"
+                                   Text="0/10"
+                                   TextColor="White"
+                                   FontAttributes="Bold"
+                                   FontSize="19"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="Acertos"
+                                   TextColor="#94A3B8"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2">
+                            <Label x:Name="AverageTimeLabel"
+                                   Text="0s"
+                                   TextColor="White"
+                                   FontAttributes="Bold"
+                                   FontSize="19"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="Tempo médio"
+                                   TextColor="#94A3B8"
+                                   FontSize="12"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Button Text="Jogar novamente"
+                            Clicked="StartButton_Clicked"
+                            HeightRequest="50"
+                            CornerRadius="16"
+                            FontAttributes="Bold"
+                            BackgroundColor="#5B5BD6"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
